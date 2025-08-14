@@ -1,47 +1,77 @@
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+<!DOCTYPE html>
+<html lang="pt-br">
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/cadastro.css">
+    <title>Entrar</title>
+</head>
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+<body>
+    <h1 class="nome">CryptCave</h1>
+    <h1 class="titulo">Criar uma conta.</h1>
+    <h2 class="subtitulo">Não tem uma conta ainda?<a href="{{ route('register') }}" style="color: #08fd08"> Register</a></h2>
+
+    <div class="card" role="region" aria-label="Entrar na conta">
+        <div class="panel" aria-hidden="false">
+            <form method="POST" action="{{ route('login') }}" autocomplete="off">
+                @csrf
+
+                <label class="field" style="display:block;">
+                    <input id="email" class="input-pill1" type="email" name="email" placeholder="Email"
+                        aria-label="Email" value="{{ old('email') }}" required>
+                </label>
+
+                <label class="field pw-field" style="display:block;">
+                    <input id="password" class="input-pill1" type="password" name="password" placeholder="Senha"
+                        aria-label="Senha" required>
+                    <button type="button" class="icon-right eye-btn" aria-label="Mostrar senha" onclick="togglePwd()">
+                        <!-- SVG olho -->
+                    </button>
+                </label>
+
+                <div style="display:flex; gap:12px; margin-top:6px;">
+                    <button class="btn-neon" type="submit">Entrar</button>
+                </div>
+
+                <!-- Erros de validação -->
+                @if ($errors->any())
+                    <div class="errors" style="color:red; margin-top:10px;">
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+            </form>
         </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        <div
+            style="display:flex; align-items:center; justify-content:center; width: 1000px; position: relative; top: -250px;">
+            <img src="{{ asset('hacker3.png') }}" width="850" height="700" alt="hacker">
         </div>
+    </div>
 
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800" name="remember">
-                <span class="ms-2 text-sm text-gray-600 dark:text-gray-400">{{ __('Remember me') }}</span>
-            </label>
-        </div>
+    <script>
+        function togglePwd() {
+            const input = document.getElementById("password");
+            const eyeOpen = document.getElementById("eye-open");
+            const eyeClosed = document.getElementById("eye-closed");
 
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
+            if (input.type === "password") {
+                input.type = "text";
+                eyeOpen.style.display = "block";
+                eyeClosed.style.display = "none";
+            } else {
+                input.type = "password";
+                eyeOpen.style.display = "none";
+                eyeClosed.style.display = "block";
+            }
+        }
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+    </script>
+</body>
+
+</html>
